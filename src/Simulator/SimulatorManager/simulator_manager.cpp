@@ -190,16 +190,14 @@ SimulatorManager::CommandTimingInfo SimulatorManager::build_command_timing_info(
     }
     case Command_t::ENTANGLEMENT_ATTEMPT:
     {
-        auto *cmd = static_cast<const EntanglementAttempt *>(&command);
         info.target_delay_ns = node_operation_delays[node_id].entanglement_delay;
-        info.global_qubit_1 = qubit_offset + cmd->qid;
+        info.global_qubit_1 = qubit_offset;
         break;
     }
     case Command_t::ENTANGLEMENT_MEASURE:
     {
-        auto *cmd = static_cast<const EntangleMeasure *>(&command);
         info.target_delay_ns = node_operation_delays[node_id].entanglement_delay + node_operation_delays[node_id].measurement_delay;
-        info.global_qubit_1 = qubit_offset + cmd->qid;
+        info.global_qubit_1 = qubit_offset;
         break;
     }
     case Command_t::ENTANGLEMENT_SWAP:
