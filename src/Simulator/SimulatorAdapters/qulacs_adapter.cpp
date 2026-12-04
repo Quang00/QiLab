@@ -9,7 +9,6 @@
 #include <csim/update_ops.hpp>
 #include <numbers>
 #include <string>
-#include <type_traits>
 
 #include "logger/logger_api.hpp"
 
@@ -193,32 +192,13 @@ int8_t QulacsAdapter::attempt_entanglement(uint16_t fidelity,
     qubit_initialize(local_qubit);
     qubit_initialize(neighbour_address);
     H_gate(local_qubit, data, dim);
+    X_gate(neighbour_address, data, dim);
     CNOT_gate(local_qubit, neighbour_address, data, dim);
 
-    const int8_t bell_state = static_cast<int8_t>(
-        std::uniform_int_distribution<int>(0, 3)(generator));
-    switch (bell_state) {
-        case 0:  // |phi+> = (|00> + |11>) / sqrt(2)
-            break;
-        case 1:  // |phi-> = (|00> - |11>) / sqrt(2)
-            Z_gate(local_qubit, data, dim);
-            break;
-        case 2:  // |psi+> = (|01> + |10>) / sqrt(2)
-            X_gate(neighbour_address, data, dim);
-            break;
-        case 3:  // |psi-> = (|01> - |10>) / sqrt(2)
-            X_gate(neighbour_address, data, dim);
-            Z_gate(local_qubit, data, dim);
-            break;
-    }
-
-    static constexpr const char *bell_names[] = {"|phi+>", "|phi->", "|psi+>",
-                                                 "|psi->"};
-    LOG_INFO("attempt_entanglement (initiator): created " +
-             std::string(bell_names[bell_state]) + " on Q" +
+    LOG_INFO("attempt_entanglement (initiator): created |psi+> on Q" +
              std::to_string(local_qubit) + ",Q" +
              std::to_string(neighbour_address));
-    return bell_state;
+    return 2;  // |psi+>= (|01> + |10>) / sqrt(2) same as StimAdapterNVCenters
 }
 
 bool QulacsAdapter::qubit_move(uint8_t qubit1_address, uint8_t qubit2_address) {
