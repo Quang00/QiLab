@@ -31,6 +31,12 @@ enum class QuantumNodeType : uint8_t
     PROCESSOR = 3,
 };
 
+enum class Simulator : uint8_t
+{
+    STIM = 0,
+    QULACS = 1,
+};
+
 enum class QubitNoiseModelType : uint8_t
 {
     BASIC = 0,
@@ -125,6 +131,7 @@ struct NodeConfig
 /// "QiLab System Configuration" -- global runtime parameters (optional section, defaults apply)
 struct SystemConfig
 {
+    Simulator simulator = Simulator::STIM; // simulator backend
     float transmission_cycle_time_us = 5.0f;    // transmission runner cycle period, microseconds
     bool  qubit_noise_enabled = true;           // gates ALL per-qubit noise: in-memory decoherence AND gate depolarizing
     bool  entanglement_noise_enabled = true;    // gate entanglement-link noise application in the sim manager

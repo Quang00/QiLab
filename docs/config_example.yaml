@@ -7,6 +7,7 @@
 
 # QiLab System Configuration
 system:
+  simulator: STIM
   transmission_cycle_time_us: 5
   qubit_noise_enabled: true
   entanglement_noise_enabled: true
@@ -39,7 +40,7 @@ nodes:
           type: DEPOLARIZING
           depolarizing_probability: 0.001
       # A memory array on the same node: slower gates, different gate fidelity.
-      - num_qubits: 4
+      - num_qubits: 1
         single_gate_delay_ns: 1200
         qubit_decoherence_noise_model:
           type: BASIC
@@ -61,7 +62,7 @@ nodes:
       qubit_swap: 400
       qubit_init: 200
     qubit_arrays:
-      - num_qubits: 4
+      - num_qubits: 2
         single_gate_delay_ns: 250
         qubit_decoherence_noise_model:
           type: BASIC

@@ -42,6 +42,7 @@ entanglement_links:          # optional
       p_dephasing: 0.02
 
 system:                      # optional
+  simulator: STIM
   transmission_cycle_time_us: 5
   qubit_noise_enabled: true
   entanglement_noise_enabled: true
@@ -387,6 +388,7 @@ Set under `system` at the top level. The whole section is optional; each key def
 
 ```yaml
 system:
+  simulator: STIM
   transmission_cycle_time_us: 5
   qubit_noise_enabled: true
   entanglement_noise_enabled: true
@@ -394,6 +396,7 @@ system:
 
 | Field | Required | Type | Description |
 |-------|----------|------|-------------|
+| `simulator` | No | `STIM` \| `QULACS` | Simulator backend. `STIM`: stabilizer simulator, Clifford gates only. `QULACS`: state-vector simulator, any rotation angle (non-Clifford). Defaults to `STIM`. |
 | `transmission_cycle_time_us` | No | float ≥ 0 | Period of the transmission runner's busy-spin cycle, in microseconds. Defaults to `5`. |
 | `qubit_noise_enabled` | No | boolean (`true`/`false`) | Enables applying qubit-in-memory (dephasing) noise during simulation. Defaults to `true`. |
 | `entanglement_noise_enabled` | No | boolean (`true`/`false`) | Enables applying entanglement-link noise during simulation. Defaults to `true`. |
@@ -420,6 +423,7 @@ entanglement_links:
       p_dephasing: 0.02
 
 system:
+  simulator: STIM
   transmission_cycle_time_us: 5
   qubit_noise_enabled: true
   entanglement_noise_enabled: true

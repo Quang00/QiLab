@@ -177,6 +177,13 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "simulator": {
+          "title": "Simulator",
+          "description": "Simulator backend. STIM: stabilizer simulator, Clifford gates only. QULACS: state-vector simulator, any rotation angle (non-Clifford). Defaults to STIM if omitted.",
+          "type": "string",
+          "enum": ["STIM", "QULACS"],
+          "default": "STIM"
+        },
         "transmission_cycle_time_us": {
           "title": "Transmission cycle time",
           "description": "Period of the transmission runner's busy-spin cycle. Defaults to 5 if omitted.",

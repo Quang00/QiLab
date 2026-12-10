@@ -5,6 +5,7 @@
 
 # QiLab System Configuration
 system:
+  simulator: STIM
   transmission_cycle_time_us: 20
   qubit_noise_enabled: true
   entanglement_noise_enabled: false

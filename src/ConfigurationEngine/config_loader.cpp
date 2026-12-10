@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream>
 #include <cstdlib>
+#include <optional>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -42,6 +43,7 @@ constexpr const char* kNodeBKey = "node_b";
 constexpr const char* kAttemptModelKey = "attempt_model";
 constexpr const char* kLinkNoiseModelKey = "link_noise_model";
 constexpr const char* kSystemKey = "system";
+constexpr const char* kSimulatorKey = "simulator";
 constexpr const char* kTransmissionCycleTimeKey = "transmission_cycle_time_us";
 constexpr const char* kQubitNoiseEnabledKey = "qubit_noise_enabled";
 constexpr const char* kEntanglementNoiseEnabledKey = "entanglement_noise_enabled";
@@ -516,6 +518,22 @@ bool parse_quantum_operation_delays(const std::vector<ParsedLine>& lines,
     return true;
 }
 
+std::optional<Simulator> parse_simulator(const std::string& text) noexcept
+{
+    const std::string sim = config_parse::trim(text);
+    if (sim == "STIM")
+    {
+        return Simulator::STIM;
+    }
+
+    if (sim == "QULACS")
+    {
+        return Simulator::QULACS;
+    }
+
+    return std::nullopt;
+}
+
 bool parse_system_section(const std::vector<ParsedLine>& lines,
                           std::size_t& index,
                           int parent_indent,
@@ -535,7 +553,20 @@ bool parse_system_section(const std::vector<ParsedLine>& lines,
             return set_parse_error_near(error, "system", "Invalid key/value", lines[index].content);
         }
 
-        if (key_value->first == kTransmissionCycleTimeKey)
+        if (key_value->first == kSimulatorKey)
+        {
+            const auto parsed_simulator = parse_simulator(key_value->second);
+            if (!parsed_simulator.has_value())
+            {
+                return set_parse_error(error,
+                                       "system",
+                                       "Unsupported simulator '" + key_value->second +
+                                       "' (expected STIM or QULACS)");
+            }
+
+            system.simulator = *parsed_simulator;
+        }
+        else if (key_value->first == kTransmissionCycleTimeKey)
         {
             float parsed_value = 0.0f;
             if (!config_parse::parse_non_negative_float(key_value->second, parsed_value))
@@ -1091,6 +1122,7 @@ bool create_default_config() noexcept {
     config_file << "\n";
     config_file << "## QiLab System Configuration\n";
     config_file << "system:\n";
+    config_file << "  simulator: STIM\n";
     config_file << "  transmission_cycle_time_us: 5\n";
     config_file << "  qubit_noise_enabled: true\n";
     config_file << "  entanglement_noise_enabled: true\n";
@@ -1109,7 +1141,7 @@ bool create_default_config() noexcept {
     config_file << "      qubit_swap: 0\n";
     config_file << "      qubit_init: 0\n";
     config_file << "    qubit_arrays:\n";
-    config_file << "      - num_qubits: 10\n";
+    config_file << "      - num_qubits: 2\n";
     config_file << "        single_gate_delay_ns: 0\n";
     config_file << "        qubit_decoherence_noise_model:\n";
     config_file << "          type: BASIC\n";
@@ -1135,7 +1167,7 @@ bool create_default_config() noexcept {
     config_file << "#      qubit_swap: 0\n";
     config_file << "#      qubit_init: 0\n";
     config_file << "#    qubit_arrays:\n";
-    config_file << "#      - num_qubits: 10\n";
+    config_file << "#      - num_qubits: 2\n";
     config_file << "#        single_gate_delay_ns: 0\n";
     config_file << "#        qubit_decoherence_noise_model:\n";
     config_file << "#          type: BASIC\n";

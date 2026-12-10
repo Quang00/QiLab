@@ -1291,6 +1291,7 @@ TEST_F(ConfigLoaderTest, SystemSectionDefaultsWhenOmitted)
     const auto path = write_config("system_omitted.yaml", yaml);
     const auto config = load_config(path.string());
     ASSERT_TRUE(config.has_value());
+    EXPECT_EQ(config->system.simulator, Simulator::STIM);
     EXPECT_FLOAT_EQ(config->system.transmission_cycle_time_us, 5.0f);
     EXPECT_TRUE(config->system.qubit_noise_enabled);
 }
@@ -1405,6 +1406,7 @@ TEST_F(ConfigLoaderTest, CreatesDefaultConfigWithSystemSection)
     const std::filesystem::path expected = temp_dir / "nodes.yaml";
     const auto config = load_config(expected.string());
     ASSERT_TRUE(config.has_value());
+    EXPECT_EQ(config->system.simulator, Simulator::STIM);
     EXPECT_FLOAT_EQ(config->system.transmission_cycle_time_us, 5.0f);
     EXPECT_TRUE(config->system.qubit_noise_enabled);
 }

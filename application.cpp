@@ -117,14 +117,16 @@ int main()
     
     LOG_INFO("Configuration loaded with " + std::to_string(config->nodes.size()) + " nodes");
     
-    const char* simulator_env = std::getenv("QILAB_SIMULATOR");
     std::unique_ptr<ISimulator> simulator;
-    if (simulator_env && std::string_view(simulator_env) == "qulacs") {
-        LOG_INFO("Using simulator backend: Qulacs");
-        simulator = std::make_unique<QulacsAdapter>(seq, 0);
-    } else {
-        LOG_INFO("Using simulator backend: Stim (NV centers)");
-        simulator = std::make_unique<StimAdapterNVCenters>(seq, 0); //the seed is problematic
+    switch (config->system.simulator) {
+        case Simulator::QULACS:
+            LOG_INFO("Using simulator backend: Qulacs");
+            simulator = std::make_unique<QulacsAdapter>(seq, 0);
+            break;
+        case Simulator::STIM:
+            LOG_INFO("Using simulator backend: Stim (NV centers)");
+            simulator = std::make_unique<StimAdapterNVCenters>(seq, 0); //the seed is problematic
+            break;
     }
     std::unique_ptr<SimulatorManager> sim_manager = std::make_unique<SimulatorManager>(
         std::move(simulator), config->system.qubit_noise_enabled, config->system.entanglement_noise_enabled);
