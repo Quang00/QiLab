@@ -396,7 +396,7 @@ system:
 
 | Field | Required | Type | Description |
 |-------|----------|------|-------------|
-| `simulator` | No | `STIM` \| `QULACS` | Simulator backend. `STIM`: stabilizer simulator, Clifford gates only. `QULACS`: state-vector simulator, any rotation angle (non-Clifford). Defaults to `STIM`. |
+| `simulator` | No | `STIM` \| `QULACS` | Simulator backend. `STIM`: stabilizer simulator, Clifford gates only. `QULACS`: state-vector simulator, any rotation angle (non-Clifford), at most 8 qubits in total across all nodes (a larger config is rejected). Defaults to `STIM`. |
 | `transmission_cycle_time_us` | No | float ≥ 0 | Period of the transmission runner's busy-spin cycle, in microseconds. Defaults to `5`. |
 | `qubit_noise_enabled` | No | boolean (`true`/`false`) | Enables applying qubit-in-memory (dephasing) noise during simulation. Defaults to `true`. |
 | `entanglement_noise_enabled` | No | boolean (`true`/`false`) | Enables applying entanglement-link noise during simulation. Defaults to `true`. |

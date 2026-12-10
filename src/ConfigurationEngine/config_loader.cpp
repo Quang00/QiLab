@@ -47,6 +47,7 @@ constexpr const char* kSimulatorKey = "simulator";
 constexpr const char* kTransmissionCycleTimeKey = "transmission_cycle_time_us";
 constexpr const char* kQubitNoiseEnabledKey = "qubit_noise_enabled";
 constexpr const char* kEntanglementNoiseEnabledKey = "entanglement_noise_enabled";
+constexpr int kQulacsMaxQubits = 8;
 
 struct ParsedLine
 {
@@ -1306,6 +1307,22 @@ std::optional<AppConfig> load_config(const std::string& config_path) noexcept {
     {
         LOG_ERROR("Config must contain a non-empty 'nodes' section");
         return std::nullopt;
+    }
+
+    if (app_config.system.simulator == Simulator::QULACS)
+    {
+        int total_qubits = 0;
+        for (const auto& node : app_config.nodes)
+        {
+            total_qubits += node.num_qubits;
+        }
+
+        if (total_qubits > kQulacsMaxQubits)
+        {
+            LOG_ERROR("Qulacs supports at most " + std::to_string(kQulacsMaxQubits) +
+                      " qubits in total across all nodes (config has " + std::to_string(total_qubits) + ")");
+            return std::nullopt;
+        }
     }
 
     std::unordered_set<std::string> node_names;

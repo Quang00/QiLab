@@ -179,7 +179,7 @@
       "properties": {
         "simulator": {
           "title": "Simulator",
-          "description": "Simulator backend. STIM: stabilizer simulator, Clifford gates only. QULACS: state-vector simulator, any rotation angle (non-Clifford). Defaults to STIM if omitted.",
+          "description": "Simulator backend. STIM: stabilizer simulator, Clifford gates only. QULACS: state-vector simulator, any rotation angle (non-Clifford), at most 8 qubits in total across all nodes (qilab rejects a larger config at startup). Defaults to STIM if omitted.",
           "type": "string",
           "enum": ["STIM", "QULACS"],
           "default": "STIM"
